@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en-EN">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>zoned</title>
+    <meta content="victimize.lol" property="og:title">
+    <meta content="t.me/vainglorious" property="og:description">
+    <meta content="t.me/vainglorious" property="og:image">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="js/main-audio-unlock.js" />
+    <link rel="stylesheet" href="js/inspect.js" />
+    <link rel="stylesheet" href="js/sparkle.js" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf/notyf.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/notyf/notyf.min.js"></script>
+</head>
+
+
+<body>
+    <main id="background">
+        <!-- Splash Screen -->
+        <div id="splash">
+            <div class="splash-inner">
+                <span class="splash-bracket">[</span>
+                <span class="splash-text">click to continue</span>
+                <span class="splash-bracket">]</span>
+            </div>
+        </div>
+
+        <section class="wrapper">
+            <p class="socials-list">
+                <span class="li-element">&lt;</span>
+                <span class="zoned-text">
+                    <span class="zoned-word">zoned<img src="images/bg1.gif" class="zoned-gif" alt="" /></span>
+                </span>
+                <span class="li-element">&gt;</span>
+            </p>
+            <p class="socials-list">
+                <span class="li-element">&lt;&gt;</span>
+                <a aria-label="discord" id="discord" target="_blank">discord</a>
+                <span class="li-element">&lt;/&gt;</span>
+            </p>
+        </section>
+
+        <!-- Music Player -->
+        <div class="music-player">
+            <div class="mp-top">
+                <span class="mp-bracket">[</span>
+                <span class="mp-label">audio</span>
+                <span class="mp-bracket">]</span>
+            </div>
+            <div class="mp-track">
+                <span class="mp-bracket">//</span>
+                <span class="music-title" id="music-title">no track loaded</span>
+            </div>
+            <div class="mp-controls">
+                <span class="mp-bracket">[</span>
+                <button class="music-btn" id="prev-btn" aria-label="previous">
+                    <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="0" y="0" width="2" height="9" fill="currentColor"/>
+                        <polygon points="8,0 2,4.5 8,9" fill="currentColor"/>
+                    </svg>
+                </button>
+                <button class="music-btn music-btn-play" id="play-btn" aria-label="play">
+                    <svg id="icon-play" width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="0,0 9,4.5 0,9" fill="currentColor"/>
+                    </svg>
+                    <svg id="icon-pause" width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:none">
+                        <rect x="0" y="0" width="3" height="9" fill="currentColor"/>
+                        <rect x="6" y="0" width="3" height="9" fill="currentColor"/>
+                    </svg>
+                </button>
+                <button class="music-btn" id="next-btn" aria-label="next">
+                    <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="7" y="0" width="2" height="9" fill="currentColor"/>
+                        <polygon points="1,0 7,4.5 1,9" fill="currentColor"/>
+                    </svg>
+                </button>
+                <span class="mp-bracket">]</span>
+            </div>
+            <div class="mp-progress-row">
+                <span class="music-time" id="current-time">0:00</span>
+                <div class="music-progress-bar" id="progress-bar">
+                    <div class="music-progress-fill" id="progress-fill"></div>
+                    <div class="music-progress-head" id="progress-head"></div>
+                </div>
+                <span class="music-time" id="total-time">0:00</span>
+            </div>
+        </div>
+        <audio id="audio-player"></audio>
+
+        <script>
+            document.addEventListener('contextmenu', event => event.preventDefault());
+        </script>
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const notyf = new Notyf({
+                    duration: 2000,
+                    position: { x: 'right', y: 'top' },
+                    dismissible: true
+                });
+
+                // ── Splash ──────────────────────────────────────────
+                const splash = document.getElementById('splash');
+                splash.addEventListener('click', function () {
+                    splash.classList.add('splash-hide');
+                    setTimeout(() => { splash.style.display = 'none'; }, 600);
+                    audio.play().then(() => {
+                        isPlaying = true;
+                        document.getElementById('icon-play').style.display = 'none';
+                        document.getElementById('icon-pause').style.display = 'block';
+                    }).catch(() => {});
+                });
+
+                // ── Discord ──────────────────────────────────────────
+                document.getElementById('discord').addEventListener('click', function () {
+                    navigator.clipboard.writeText('@afsgjkhajk').then(function () {
+                        notyf.success('copied to clipboard');
+                    }).catch(function () {
+                        notyf.error('failed to copy');
+                    });
+                });
+
+                // ── Music Player ─────────────────────────────────────
+                const tracks = [
+                    { title: 'glokk40 x skin', src: 'music/Glokk40 x Skin [XXX] (Prod Kajro) - prod. kajro.mp3' },
+                    { title: 'glokk40 x girl in red', src: 'music/Glokk40Spaz x Girl In Red (Prod. Kajro) - prod. kajro.mp3' },
+                    { title: 'brat', src: 'music/Y2Mate.so - Brat.mp3' },
+                    { title: 'night blooming jasmine', src: 'music/Y2Mate.so - fakemink - Night  Blooming Jasmine .mp3' },
+                ];
+                let currentTrack = 0;
+                let isPlaying = false;
+
+                const audio       = document.getElementById('audio-player');
+                const playBtn     = document.getElementById('play-btn');
+                const prevBtn     = document.getElementById('prev-btn');
+                const nextBtn     = document.getElementById('next-btn');
+                const musicTitle  = document.getElementById('music-title');
+                const progressFill = document.getElementById('progress-fill');
+                const progressHead = document.getElementById('progress-head');
+                const progressBar = document.getElementById('progress-bar');
+                const currentTimeEl = document.getElementById('current-time');
+                const totalTimeEl   = document.getElementById('total-time');
+                const iconPlay    = document.getElementById('icon-play');
+                const iconPause   = document.getElementById('icon-pause');
+
+                function formatTime(secs) {
+                    if (isNaN(secs)) return '0:00';
+                    const m = Math.floor(secs / 60);
+                    const s = Math.floor(secs % 60).toString().padStart(2, '0');
+                    return m + ':' + s;
+                }
+
+                function setPlayIcon(playing) {
+                    iconPlay.style.display  = playing ? 'none'  : 'block';
+                    iconPause.style.display = playing ? 'block' : 'none';
+                }
+
+                function loadTrack(index) {
+                    audio.src = tracks[index].src;
+                    musicTitle.textContent = tracks[index].title;
+                    progressFill.style.width = '0%';
+                    progressHead.style.left  = '0%';
+                    currentTimeEl.textContent = '0:00';
+                    totalTimeEl.textContent   = '0:00';
+                }
+
+                function togglePlay() {
+                    if (isPlaying) {
+                        audio.pause();
+                        isPlaying = false;
+                        setPlayIcon(false);
+                    } else {
+                        audio.play();
+                        isPlaying = true;
+                        setPlayIcon(true);
+                    }
+                }
+
+                playBtn.addEventListener('click', togglePlay);
+
+                prevBtn.addEventListener('click', function () {
+                    currentTrack = (currentTrack - 1 + tracks.length) % tracks.length;
+                    loadTrack(currentTrack);
+                    if (isPlaying) audio.play();
+                });
+
+                nextBtn.addEventListener('click', function () {
+                    currentTrack = (currentTrack + 1) % tracks.length;
+                    loadTrack(currentTrack);
+                    if (isPlaying) audio.play();
+                });
+
+                audio.addEventListener('timeupdate', function () {
+                    if (audio.duration) {
+                        const pct = (audio.currentTime / audio.duration) * 100;
+                        progressFill.style.width = pct + '%';
+                        progressHead.style.left  = pct + '%';
+                        currentTimeEl.textContent = formatTime(audio.currentTime);
+                        totalTimeEl.textContent   = formatTime(audio.duration);
+                    }
+                });
+
+                audio.addEventListener('ended', function () {
+                    currentTrack = (currentTrack + 1) % tracks.length;
+                    loadTrack(currentTrack);
+                    audio.play();
+                });
+
+                progressBar.addEventListener('click', function (e) {
+                    if (!audio.duration) return;
+                    const rect = progressBar.getBoundingClientRect();
+                    audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration;
+                });
+
+                loadTrack(0);
+            });
+        </script>
+        <script>
+            let msg1 = "zoned";
+            const speed = 90;
+            function scrollTitle() {
+                document.title = msg1;
+                msg1 = msg1.substring(1) + msg1.charAt(0);
+                setTimeout(scrollTitle, speed);
+            }
+            scrollTitle();
+        </script>
+    </main>
+</body>
+</html>
